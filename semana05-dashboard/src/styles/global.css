@@ -1,0 +1,114 @@
+/* ============================================================
+   global.css — Estilos globales y variables CSS
+   IS093A · Semana 05 · Tema: Dark Cozy
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&display=swap');
+
+/* ── Variables de diseño ────────────────────────────────────── */
+:root {
+  /* Paleta Dark Cozy — ámbar/cobre sobre negro profundo */
+  --bg-primary:     #0d0d0f;
+  --bg-secondary:   #141418;
+  --bg-card:        #1a1a22;
+  --bg-card-hover:  #20202c;
+
+  --accent-amber:   #f5a623;
+  --accent-copper:  #c27840;
+  --accent-warm:    #e8834a;
+  --accent-green:   #4caf82;
+  --accent-red:     #e05c5c;
+  --accent-blue:    #5b9cf6;
+  --accent-purple:  #9b7fe8;
+
+  --text-primary:   #f0ead6;
+  --text-secondary: #a09880;
+  --text-muted:     #5a5550;
+
+  --border-subtle:  rgba(245, 166, 35, 0.12);
+  --border-card:    rgba(245, 166, 35, 0.07);
+
+  --shadow-card:    0 4px 24px rgba(0,0,0,0.5), 0 1px 0 var(--border-card);
+  --shadow-glow:    0 0 50px rgba(245, 166, 35, 0.07);
+
+  --font-display:   'Syne', sans-serif;
+  --font-mono:      'DM Mono', monospace;
+
+  --radius-card:    16px;
+  --radius-sm:      8px;
+  --radius-xs:      4px;
+
+  --transition:     0.22s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Reset base ─────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-display);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Textura atmosférica: gradiente de calor + ruido SVG sutil */
+  background-image:
+    radial-gradient(
+      ellipse 90% 60% at 50% -10%,
+      rgba(245, 166, 35, 0.04) 0%,
+      transparent 65%
+    ),
+    radial-gradient(
+      ellipse 50% 40% at 90% 80%,
+      rgba(194, 120, 64, 0.03) 0%,
+      transparent 60%
+    );
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* ── Scrollbar personalizado ────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--text-muted);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-amber);
+}
+
+/* ── Selección de texto ─────────────────────────────────────── */
+::selection {
+  background: rgba(245, 166, 35, 0.25);
+  color: var(--text-primary);
+}
+
+/* ── Código inline ──────────────────────────────────────────── */
+code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: rgba(245, 166, 35, 0.08);
+  padding: 0.1em 0.35em;
+  border-radius: var(--radius-xs);
+  color: var(--accent-amber);
+}

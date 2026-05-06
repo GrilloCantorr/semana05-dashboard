@@ -1,0 +1,168 @@
+/* ================================================================
+   MetricCard.module.css — CSS Modules (scope local)
+   IS093A · Semana 05
+
+   IMPORTANTE: Al importar con "import styles from './MetricCard.module.css'"
+   Vite hashea los nombres de clase: .card → .MetricCard_card__xKp2a
+   Esto EVITA colisiones con otros componentes que tengan clase .card
+   ================================================================ */
+
+/* ── Tarjeta base ─────────────────────────────────────────────── */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-card);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-card);
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition),
+    border-color var(--transition),
+    background var(--transition);
+  position: relative;
+  overflow: hidden;
+  cursor: default;
+
+  /* Animación de entrada */
+  animation: cardIn 0.4s ease both;
+}
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Línea de brillo superior al hacer hover */
+.card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(245, 166, 35, 0.4),
+    transparent
+  );
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card), var(--shadow-glow);
+  background: var(--bg-card-hover);
+  border-color: rgba(245, 166, 35, 0.18);
+}
+
+.card:hover::after {
+  opacity: 1;
+}
+
+/* ── Variantes de color — borde superior de acento ──────────── */
+.amber  { border-top: 2px solid var(--accent-amber);  }
+.green  { border-top: 2px solid var(--accent-green);  }
+.red    { border-top: 2px solid var(--accent-red);    }
+.blue   { border-top: 2px solid var(--accent-blue);   }
+.purple { border-top: 2px solid var(--accent-purple); }
+
+/* ── Header de la tarjeta ────────────────────────────────────── */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+}
+
+.icon {
+  font-size: 1.4rem;
+  line-height: 1;
+  /* Estrategia: inline style NO usado aquí — demostrar scope de CSS Modules */
+}
+
+.title {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ── Cuerpo: valor + tendencia ───────────────────────────────── */
+.body {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.value {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+/* ── Badge de tendencia ──────────────────────────────────────── */
+.trend {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-sm);
+  margin-bottom: 0.2rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  transition: background var(--transition);
+}
+
+.trendUp {
+  background: rgba(76, 175, 130, 0.14);
+  color: var(--accent-green);
+  border: 1px solid rgba(76, 175, 130, 0.2);
+}
+
+.trendDown {
+  background: rgba(224, 92, 92, 0.14);
+  color: var(--accent-red);
+  border: 1px solid rgba(224, 92, 92, 0.2);
+}
+
+/* ── Footer: children adicionales ───────────────────────────── */
+.footer {
+  margin-top: 1.25rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* ── Barra de progreso (si se pasa como children) ────────────── */
+.progressBar {
+  height: 3px;
+  background: var(--bg-secondary);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 0.75rem;
+}
+
+.progressFill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent-amber), var(--accent-copper));
+  transition: width 1s ease;
+}

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <!--
+      ⚠️ Meta viewport y SEO DEBEN ir aquí en index.html, NO en JSX.
+      En CSR, el HTML inicial llega vacío al browser antes de que React cargue.
+      Los crawlers de buscadores no ejecutan JS, por lo que si estas etiquetas
+      estuvieran en JSX, nunca serían leídas por Google u otros bots.
+    -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Dashboard de métricas - IS093A Semana 05 React + Vite" />
+    <meta name="theme-color" content="#0d0d0f" />
+    <title>Dashboard IS093A | Semana 05</title>
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  </head>
+  <body>
+    <!--
+      En CSR este div está vacío al cargar.
+      React.createRoot(document.getElementById('root')) inyecta el DOM aquí.
+      Verificar con: Ctrl+U (View Page Source) → verás este div vacío.
+    -->
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
